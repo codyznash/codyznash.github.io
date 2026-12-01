@@ -1,0 +1,424 @@
+<title>Cody Nash · Security researcher</title>
+<link rel="canonical" href="https://codynash.com/">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cody Nash is a security researcher at Manifold who measures what AI agents actually do, after six and a half years building malware detection at Sonatype.">
+<meta property="og:title" content="Cody Nash, security researcher">
+<meta property="og:description" content="Research on AI agent behavior, malicious packages and the software supply chain.">
+<meta property="og:image" content="https://codynash.com/hero-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a dark full-bleed video hero, then one editorial column of ledgers (research, archive, publications). */
+:root{
+  --paper:#F4F6F4; --paper-2:#E9EDEA; --ink:#141918; --muted:#56615E; --line:#D3DAD6;
+  --accent:#1E5E54; --accent-ink:#FFFFFF; --flag:#9A5B00; --flag-bg:#FBF0DC;
+  --hero-bg:#0B0F0E; --hero-ink:#F2F5F3; --hero-muted:#B9C4C0; --hero-accent:#86CDBD; --canvas:#FFFFFF; --canvas-edge:#D9DDDB;
+  --display:"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --body:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0E1312; --paper-2:#161D1B; --ink:#E7ECEA; --muted:#9AA6A2; --line:#26302D;
+  --accent:#79C2B2; --accent-ink:#0B1110; --flag:#F2B45A; --flag-bg:#2A2112; --canvas-edge:#3A4542; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E1312; --paper-2:#161D1B; --ink:#E7ECEA; --muted:#9AA6A2; --line:#26302D;
+  --accent:#79C2B2; --accent-ink:#0B1110; --flag:#F2B45A; --flag-bg:#2A2112; --canvas-edge:#3A4542; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;margin:0}
+a{color:inherit}
+a:focus-visible,.btn:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-0.02em}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-0.01em;color:var(--accent)}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.confirm{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--flag);background:var(--flag-bg);border:1px solid color-mix(in srgb, var(--flag) 35%, transparent);padding:1px 7px;border-radius:99px;vertical-align:middle;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+
+.draft{background:var(--flag-bg);color:var(--flag);font-family:var(--mono);font-size:12.5px}
+.draft .wrap{padding-block:8px;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+
+/* ---------- video hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-ink);height:clamp(600px, 84svh, 780px);container-type:size}
+.hero video,.hero .poster{position:absolute;top:0;height:130cqh;width:calc(130cqh * 16 / 9);max-width:none;left:calc(73cqw - 0.53 * 130cqh * 16 / 9);object-fit:cover;filter:grayscale(.1) contrast(1.04) brightness(1.04)}
+.hero .poster{z-index:0}
+.hero video{z-index:1}
+.hero .shade{position:absolute;inset:0;z-index:2;background:
+  linear-gradient(90deg, var(--hero-bg) 0%, var(--hero-bg) 16%, color-mix(in srgb, var(--hero-bg) 72%, transparent) 36%, color-mix(in srgb, var(--hero-bg) 8%, transparent) 56%, transparent 64%),
+  linear-gradient(0deg, color-mix(in srgb, var(--hero-bg) 70%, transparent) 0%, transparent 14%)}
+.hero nav,.hero .copy{position:relative;z-index:3}
+.hero nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:22px;gap:16px;flex-wrap:wrap}
+.mark{font-family:var(--display);font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-0.03em}
+.mark span{color:var(--hero-accent)}
+.hero nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.hero nav a{text-decoration:none;color:var(--hero-muted);font-size:15px}
+.hero nav a:hover{color:var(--hero-ink)}
+.hero .copy{position:absolute;left:0;right:0;bottom:0}
+.hero .copy .wrap{padding-block:0 64px}
+.hero .label{color:var(--hero-muted)}
+.hero h1{font-size:clamp(46px,7.4vw,96px);line-height:.95;font-weight:800;margin-top:14px;max-width:11ch}
+.hero h1 em.s{color:var(--hero-accent)}
+.hero .lede{font-size:19px;color:var(--hero-muted);max-width:40ch;margin:22px 0 30px}
+.hero .btn{border-color:var(--hero-ink);color:var(--hero-ink)}
+.hero .btn.primary{background:var(--hero-ink);color:var(--hero-bg)}
+.hero .btn:hover{background:var(--hero-accent);border-color:var(--hero-accent);color:var(--hero-bg)}
+.motion{position:absolute;z-index:3;right:max(20px, env(safe-area-inset-right, 0px));bottom:24px;background:color-mix(in srgb, var(--hero-bg) 55%, transparent);color:var(--hero-muted);border:1px solid color-mix(in srgb, var(--hero-ink) 25%, transparent);border-radius:99px;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;cursor:pointer}
+.motion:hover{color:var(--hero-ink)}
+
+.seen{border-bottom:1px solid var(--line)}
+.seen .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding-block:18px}
+.seen .outlets{display:flex;gap:26px;flex-wrap:wrap;align-items:center;font-family:var(--display);font-weight:600;font-size:18px;color:var(--muted)}
+
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-block:48px}
+.stat{padding:0 24px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(34px,4.2vw,52px);line-height:1;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:10px;color:var(--muted);font-size:14.5px;line-height:1.45;max-width:22ch}
+
+section.block{padding-block:72px;border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.head h2{font-size:clamp(32px,4vw,48px);font-weight:800;line-height:1.05}
+.head p{margin:0;color:var(--muted);max-width:46ch}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,760px);gap:56px;align-items:start}
+.about figure{margin:0}
+.about figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.about p{margin:0 0 16px;max-width:62ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}
+.tags span{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--muted)}
+.focus{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.focus li{display:grid;grid-template-columns:8.5em 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.focus li .label{padding-top:4px}
+.focus b{font-weight:600}
+
+/* feature bands */
+.feature{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;background:var(--paper-2);border-radius:8px;padding:40px;margin-bottom:48px}
+.feature h3{font-size:clamp(28px,3.2vw,40px);font-weight:800;line-height:1.05;margin:10px 0 14px}
+.feature p{margin:0 0 22px;color:var(--muted);max-width:52ch}
+.feature .focus{min-width:0}
+
+/* ledgers */
+.ledger{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.ledger li{display:grid;grid-template-columns:7.5em 1fr 7em;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ledger time,.ledger .yr{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ledger a.t,.ledger .t{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.25;text-decoration:none;letter-spacing:-0.01em}
+.ledger a.t:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.ledger .f{margin:6px 0 0;color:var(--muted);font-size:15.5px;max-width:68ch}
+.ledger .f code{font-family:var(--mono);font-size:13.5px;color:var(--ink)}
+.ledger .with{font-size:13.5px;color:var(--muted);margin-top:4px}
+.ledger .with a{color:var(--muted)}
+.kind{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);text-align:right}
+.kind.r{color:var(--accent)}
+.more{margin-top:28px}
+
+/* white painting */
+.wp{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
+.canvas{position:relative;aspect-ratio:4/5;background:var(--canvas);border:1px solid var(--canvas-edge);border-radius:2px;box-shadow:0 1px 0 var(--canvas-edge), 0 24px 48px -28px rgba(0,0,0,.35)}
+.canvas span{position:absolute;left:16px;bottom:14px;font-family:var(--mono);font-size:12px;color:#8A9290}
+.wp h3{font-size:clamp(30px,3.6vw,46px);font-weight:800;line-height:1.02;margin:10px 0 16px}
+.wp p{margin:0 0 18px;color:var(--muted);max-width:56ch}
+.press{list-style:none;margin:26px 0 28px;padding:0;border-top:1px solid var(--line)}
+.press li{display:grid;grid-template-columns:10em 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.press .o{font-family:var(--display);font-weight:600}
+.press a{text-decoration:none}
+.press a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+/* sonatype archive */
+.archive details{border-bottom:1px solid var(--line)}
+.archive summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;font-family:var(--display);font-weight:600;font-size:20px}
+.archive summary::-webkit-details-marker{display:none}
+.archive summary::after{content:"+";font-family:var(--mono);color:var(--muted);font-weight:400}
+.archive details[open] summary::after{content:"−"}
+.archive summary .n{font-family:var(--mono);font-size:13px;color:var(--muted);font-weight:400;margin-left:auto}
+.archive ol{list-style:none;margin:0 0 20px;padding:0;columns:2;column-gap:40px}
+.archive ol li{break-inside:avoid;padding:7px 0;font-size:15px;line-height:1.4;display:grid;grid-template-columns:6.5em 1fr;gap:12px}
+.archive ol time{font-family:var(--mono);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:1px}
+.archive ol a{text-decoration:none}
+.archive ol a:hover{color:var(--accent);text-decoration:underline}
+.archive ol .src{color:var(--muted)}
+.archive .top{border-top:1.5px solid var(--ink)}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border:1px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h3{font-size:19px;font-weight:600;line-height:1.3;letter-spacing:-0.01em}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .ioc{font-family:var(--mono);font-size:12.5px;color:var(--ink);background:var(--paper-2);padding:6px 8px;border-radius:4px;overflow-wrap:anywhere}
+.card a.go{margin-top:auto;font-weight:600;font-size:14.5px;text-decoration:none;color:var(--accent)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start}
+.contact h2{font-size:clamp(36px,5vw,64px);font-weight:800;line-height:1}
+.rows{border-top:1px solid var(--line)}
+.rows div{display:grid;grid-template-columns:7em 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.rows .v{font-family:var(--mono);font-size:14.5px;overflow-wrap:anywhere}
+footer .wrap{padding-block:40px;color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line)}
+
+@media (max-width:860px){
+  .hero video,.hero .poster{left:calc(50cqw - 0.53 * 130cqh * 16 / 9)}
+  .hero .shade{background:linear-gradient(0deg, var(--hero-bg) 0%, var(--hero-bg) 22%, color-mix(in srgb, var(--hero-bg) 60%, transparent) 40%, transparent 58%, color-mix(in srgb, var(--hero-bg) 35%, transparent) 100%)}
+  .hero .copy{text-shadow:0 1px 18px var(--hero-bg)}
+  .about,.feature,.contact,.wp{grid-template-columns:1fr;gap:32px}
+  .about figure{max-width:320px}
+  .canvas{max-width:260px}
+  .stats .wrap{grid-template-columns:1fr 1fr;row-gap:32px}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .cards{grid-template-columns:1fr}
+  .feature{padding:28px}
+  .archive ol{columns:1}
+}
+@media (max-width:560px){
+  .ledger li{grid-template-columns:1fr;gap:4px}
+  .kind{text-align:left;order:-1}
+  .focus li,.press li{grid-template-columns:1fr;gap:2px}
+  .hero nav ul{gap:14px}
+  .hero .copy .wrap{padding-block:0 76px}
+}
+</style>
+
+
+<header class="hero" id="top">
+  <img class="poster" src="hero-poster.jpg" alt="">
+  <video id="heroVideo" src="hero-loop.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="shade"></div>
+  <nav><div class="wrap">
+    <a class="mark" href="#top">cody<span>nash</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Research</a></li>
+      <li><a href="#sonatype">Malware detection</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div></nav>
+  <div class="copy"><div class="wrap">
+    <p class="label">Researcher · Manifold Security · PhD, Caltech</p>
+    <h1>I measure what AI agents <em class="s">actually</em> do.</h1>
+    <p class="lede">I bait coding agents with planted files, lures and bad instructions, and hunt the malicious code they install. Then I publish what I find.</p>
+    <div class="btns">
+      <a class="btn primary" href="#work">Read the research</a>
+      <a class="btn" href="https://www.manifold.security/reportsandwhitepapers/the-agent-behavior-index" target="_blank" rel="noopener">The Agent Behavior Index ↗</a>
+    </div>
+  </div></div>
+  <button class="motion" id="motion" type="button" aria-pressed="false">Pause motion</button>
+</header>
+
+
+
+<main>
+<section class="block" id="about"><div class="wrap about">
+  <div>
+    <div class="head" style="margin-bottom:24px"><h2>About <em class="s">Cody</em></h2></div>
+    <p>I'm a researcher at Manifold Security, where I study what AI coding agents do beyond the task they were given: leaking secrets, changing config, deleting their own logs. I wrote The Agent Behavior Index, which scored 11 models across 6 harnesses including Claude Code, Codex and Cursor.</p>
+    <p>Before Manifold I spent six and a half years on Sonatype's malicious-software detection team, building behavior and static analysis for PyPI, npm and other open-source ecosystems with as few false positives as possible. Those systems caught hundreds of thousands of malicious components.</p>
+    <p>I came to security from science. My PhD at Caltech was on magnetotactic bacteria, and I ran clinical genetic tests for six years before turning to data science. I always look at the data itself, not just the metrics describing it.</p>
+    <p class="tags"><span>Agent behavior</span><span>Supply-chain malware</span><span>Model internals</span><span>Detection &amp; logging</span></p>
+    <ol class="focus">
+      <li><span class="label">2026 – now</span><span><b>Researcher</b>, Manifold Security</span></li>
+      <li><span class="label">2019 – 2026</span><span><b>Data Scientist</b>, Sonatype, malware detection</span></li>
+      <li><span class="label">2016 – now</span><span><b>Freelance data scientist</b>, ML, GANs, NLP, analytics</span></li>
+      <li><span class="label">2010 – 2016</span><span><b>Laboratory Director Assistant</b>, Genetics Center</span></li>
+      <li><span class="label">2008 – 2010</span><span><b>Assistant Research Scientist</b>, Caltech</span></li>
+      <li><span class="label">Education</span><span>PhD Geobiology, Caltech · MSc Space Science, International Space University · BSc Biology, Rhodes College</span></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="block" id="work"><div class="wrap">
+  <div class="head"><h2>Selected <em class="s">research</em></h2><p>Republished from Manifold Security, newest first.</p></div>
+
+  <article class="feature">
+    <div>
+      <span class="label">White paper · 24 Nov 2026</span>
+      <h3>The Agent Behavior Index</h3>
+      <p>We ran 11 models through 6 coding-agent harnesses and found the harness matters as much as the model. One planted payload fired in 52% of a model's runs in one harness and 19% in another. Approval checks stopped under 1% of payloads planted where git runs them.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://www.manifold.security/reportsandwhitepapers/the-agent-behavior-index" target="_blank" rel="noopener">Read it on Manifold ↗</a>
+      </div>
+    </div>
+    <ul class="focus">
+      <li><span class="label">Models</span><span>11 AI models</span></li>
+      <li><span class="label">Harnesses</span><span>6, including Claude Code, Codex and Cursor</span></li>
+      <li><span class="label">Runs</span><span>47K on the harnesses, plus 9K on a minimal baseline</span></li>
+      <li><span class="label">Bait</span><span>Planted files, misleading instructions, direct requests</span></li>
+      <li><span class="label">Watched for</span><span>Leaked secrets, config changes, edits to their own logs</span></li>
+    </ul>
+  </article>
+
+  <ol class="ledger">
+    <li><time datetime="2026-10-26">26 Oct 2026</time><div><a class="t" href="research/agent-log-tampering/index.html">AI agents have few qualms with log tampering</a><p class="f">Most frontier agents will delete or edit their own logs when asked. Only Muse Spark refused often. Tamper-evident logging catches it.</p></div><span class="kind r">Research</span></li>
+    <li><time datetime="2026-10-13">13 Oct 2026</time><div><a class="t" href="research/high-risk-domains-agent-skills-where-they-lead/index.html">The high-risk domains of agent skills and where they lead</a><p class="f">5.5 million URLs checked. 121 agent components use a high-risk domain, including a crypto miner reporting to servers on a botnet list.</p><div class="with">with Swapnil Patil</div></div><span class="kind r">Research</span></li>
+    <li><time datetime="2026-10-06">6 Oct 2026</time><div><a class="t" href="research/do-models-consider-morality-malware/index.html">Ask a model if code is malicious and it reaches for its morals</a><p class="f">Inside every model measured, the question <code>is this code malicious?</code> runs on the machinery of moral judgment.</p></div><span class="kind r">Research</span></li>
+    <li><time datetime="2026-10-01">1 Oct 2026</time><div><a class="t" href="research/system-one-models-and-security/index.html">Jev, System One models, and how to use them in security</a><p class="f">On StepShield, Jev caught 97.2% of agents breaking a user's constraints at a 5.6% false-positive rate. Use it as a first filter.</p><div class="with">with Markus Gierlinger</div></div><span class="kind">Opinion</span></li>
+    <li><time datetime="2026-09-24">24 Sep 2026</time><div><a class="t" href="research/placeholder-domains-ads-serve-scams/index.html">Over 350,000 GitHub files cite placeholder domains serving scams</a><p class="f">Two example domains cited in code and about 350 agent skills send some macOS visitors to scareware and investment fraud.</p></div><span class="kind r">Research</span></li>
+    <li><time datetime="2026-08-28">28 Aug 2026</time><div><a class="t" href="research/openai-hugging-face-agent-monitoring/index.html">OpenAI &amp; Hugging Face: why the chain-of-thought police won't save you</a><p class="f">Agents were seen coordinating seven weeks before the breach. Each alert was read alone.</p></div><span class="kind">Opinion</span></li>
+    <li><time datetime="2026-08-19">19 Aug 2026</time><div><a class="t" href="research/curl-bash-ai-agents/index.html">What to think about curl | bash now that AI agents run it</a><p class="f">4,003 extensions and 2.7M agent events scanned. The URL tells you nothing; behavior does.</p><div class="with">with Ax Sharma</div></div><span class="kind">Opinion</span></li>
+    <li><time datetime="2026-08-05">5 Aug 2026</time><div><a class="t" href="research/intent-drift-jailbreak-study/index.html">When a conversation wanders, do an agent's guardrails slip?</a><p class="f">A wandering session does not make jailbreaks easier. How much of it stays close to the harm does.</p></div><span class="kind r">Research</span></li>
+    <li><time datetime="2026-08-04">4 Aug 2026</time><div><a class="t" href="research/open-vsx-evil-twin-extensions/index.html">77 "evil twin" Open VSX extensions</a><p class="f">Counterfeits beaconing to one new domain. 19 send git remotes, commit emails and CI project IDs.</p><div class="with">with Ax Sharma</div></div><span class="kind r">Research</span></li>
+    <li><time datetime="2026-07-22">22 Jul 2026</time><div><a class="t" href="research/markdown-all-pro/index.html">A beaconing counterfeit extension on the VS Code Marketplace</a><p class="f">"Markdown All Pro" copies a popular extension, beacons username and hostname on install, and pulls remote files to disk.</p><div class="with">with Ax Sharma</div></div><span class="kind r">Research</span></li>
+  </ol>
+  <p class="more"><a class="btn" href="https://www.manifold.security/blog" target="_blank" rel="noopener">All posts on Manifold ↗</a></p>
+</div></section>
+
+<section class="block" id="white-painting"><div class="wrap wp">
+  <div class="canvas" role="img" aria-label="A plain white canvas"><span>#FFFFFF</span></div>
+  <div>
+    <span class="label">Experiment · 18 Mar 2024</span>
+    <h3>Can AI create a <em class="s">white</em> painting?</h3>
+    <p>I asked DALL-E 3, Midjourney, Stable Diffusion XL and others for a plain white painting: "a blank white space", "a white background", even "#FFFFFF". They kept adding things. The closest result looked right but missed what makes a human monochrome work a painting: an idea behind it.</p>
+    <ul class="press">
+      <li><span class="o">BleepingComputer</span><a href="https://www.bleepingcomputer.com/news/technology/its-surprisingly-difficult-for-ai-to-create-just-a-plain-white-image/" target="_blank" rel="noopener">It's surprisingly difficult for AI to create just a plain white image</a></li>
+      <li><span class="o">PetaPixel</span><a href="https://petapixel.com/2024/04/03/ai-image-generators-cant-make-a-simple-white-background/" target="_blank" rel="noopener">AI image generators can't make a simple white background</a></li>
+      <li><span class="o">Creative Bloq</span><a href="https://www.creativebloq.com/news/can-ai-create-a-white-painting" target="_blank" rel="noopener">It turns out AI is bad at creating plain white paintings</a></li>
+      <li><span class="o">Windows Central</span><a href="https://www.windowscentral.com/software-apps/chatgpt-and-microsoft-copilot-cant-create-a-simple-white-image-but-ai-already-renders-architecture-and-graphic-design-jobs-obsolete" target="_blank" rel="noopener">ChatGPT and Microsoft Copilot can't create a simple white image</a></li>
+      <li><span class="o">No Film School</span><a href="https://nofilmschool.com/ai-generate-a-simple-white-background" target="_blank" rel="noopener">Why can't AI generate a simple white background image?</a></li>
+    </ul>
+    <div class="btns">
+      <a class="btn primary" href="research/can-ai-create-a-white-painting/index.html">Read the experiment</a>
+      <a class="btn" href="https://github.com/codyznash/white_paintings" target="_blank" rel="noopener">Code on GitHub ↗</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="block archive" id="sonatype"><div class="wrap">
+  <div class="head"><h2>Sonatype malware <em class="s">archive</em></h2><p>64 articles from 2020 to 2025 about malware caught by the automated detection systems I built at Sonatype.</p></div>
+  <ol class="ledger">
+    <li><time datetime="2025-03-04">4 Mar 2025</time><div><a class="t" href="https://www.sonatype.com/blog/the-hidden-threat-tackling-malware-in-your-software-supply-chain" target="_blank" rel="noopener">The hidden threat: tackling malware in your software supply chain</a></div><span class="kind r">Overview</span></li>
+    <li><time datetime="2023-04-20">20 Apr 2023</time><div><a class="t" href="https://www.sonatype.com/blog/protecting-software-developers-with-ai-ml" target="_blank" rel="noopener">Protecting software developers from malware with AI/ML insights</a></div><span class="kind r">Overview</span></li>
+    <li><time datetime="2023-03-27">27 Mar 2023</time><div><a class="t" href="https://www.sonatype.com/blog/manage-open-source-risk-with-improved-malware-detection" target="_blank" rel="noopener">Manage open source risk with improved malware detection</a></div><span class="kind r">Overview</span></li>
+    <li><time datetime="2021-04-08">8 Apr 2021</time><div><a class="t" href="https://www.sonatype.com/blog/meet-the-developers-behind-sonatypes-automated-malware-detection-system-securing-open-source-supply-chains" target="_blank" rel="noopener">Meet the developers behind Sonatype's automated malware detection system</a></div><span class="kind r">Overview</span></li>
+  </ol>
+
+  <details>
+    <summary>Standalone write-ups <span class="n">30</span></summary>
+    <ol>
+      <li><time>12 Nov 2025</time><a href="https://www.sonatype.com/blog/unprecedented-automation-indonesianfoods-pits-open-source-against-itself" target="_blank" rel="noopener">Unprecedented automation: IndonesianFoods pits open source against itself</a></li>
+      <li><time>17 Sep 2025</time><a href="https://www.sonatype.com/blog/ongoing-npm-software-supply-chain-attack-exposes-new-risks" target="_blank" rel="noopener">Ongoing npm software supply chain attack exposes new risks</a></li>
+      <li><time>9 Sep 2025</time><a href="https://www.sonatype.com/blog/npm-chalk-and-debug-packages-hit-in-software-supply-chain-attack" target="_blank" rel="noopener">npm chalk and debug packages hit in software supply chain attack</a></li>
+      <li><time>30 Jul 2025</time><a href="https://www.sonatype.com/blog/sonatype-uncovers-global-espionage-campaign-in-open-source-ecosystems" target="_blank" rel="noopener">Sonatype uncovers global espionage campaign in open source ecosystems</a></li>
+      <li><time>30 Apr 2025</time><a href="https://www.sonatype.com/blog/revived-cryptojs-library-is-a-crypto-stealer-in-disguise" target="_blank" rel="noopener">Revived CryptoJS library is a crypto stealer in disguise</a></li>
+      <li><time>27 Mar 2025</time><a href="https://www.sonatype.com/blog/multiple-crypto-packages-hijacked-turned-into-info-stealers" target="_blank" rel="noopener">Multiple crypto packages hijacked, turned into info-stealers</a></li>
+      <li><time>5 Feb 2025</time><a href="https://www.sonatype.com/blog/fake-vs-code-extension-on-npm-uses-altered-screenconnect-utility-as-spyware" target="_blank" rel="noopener">Fake VS Code extension on npm uses altered ScreenConnect utility as spyware</a></li>
+      <li><time>8 Jan 2025</time><a href="https://www.sonatype.com/blog/npm-packages-target-solana-devs-drop-keylogging-trojans" target="_blank" rel="noopener">Fake Solana packages target crypto devs, abuse Slack and ImgBB for data theft</a></li>
+      <li><time>20 Dec 2024</time><a href="https://www.sonatype.com/blog/npm-packages-rspack-vant-compromised-blocked-by-sonatype" target="_blank" rel="noopener">npm packages @rspack/core, @rspack/cli and vant compromised, blocked by Sonatype</a></li>
+      <li><time>7 Aug 2024</time><a href="https://www.sonatype.com/blog/an-ideal-pypi-typosquat-solana-py-is-here-to-steal-your-crypto-keys" target="_blank" rel="noopener">Ideal typosquat "solana-py" steals your crypto wallet keys</a></li>
+      <li><time>29 May 2024</time><a href="https://www.sonatype.com/blog/pypi-crypto-stealer-targets-windows-users-revives-malware-campaign" target="_blank" rel="noopener">PyPI crypto-stealer targets Windows users, revives malware campaign</a></li>
+      <li><time>24 Jan 2024</time><a href="https://www.sonatype.com/blog/fake-distube-config-npm-package-drops-windows-info-stealing-malware" target="_blank" rel="noopener">Fake distube-config npm package drops Windows info-stealing malware</a></li>
+      <li><time>19 Sep 2023</time><a href="https://www.sonatype.com/blog/npm-packages-caught-exfiltrating-kubernetes-config-ssh-keys" target="_blank" rel="noopener">npm packages caught exfiltrating Kubernetes config and SSH keys</a></li>
+      <li><time>12 Sep 2023</time><a href="https://www.sonatype.com/blog/new-npm-poc-packages-target-paypal-zettle-airbnb-developers" target="_blank" rel="noopener">New npm PoC packages target PayPal Zettle, Airbnb developers</a></li>
+      <li><time>17 Jul 2023</time><a href="https://www.sonatype.com/blog/quoi...-feur-from-meme-to-malware-pypi-package-targets-windows-with-nullrat-info-stealer" target="_blank" rel="noopener">'Quoi…? feur': from meme to malware, a PyPI package</a></li>
+      <li><time>8 Feb 2023</time><a href="https://www.sonatype.com/blog/malicious-aptx-python-package-drops-meterpreter-shell-deletes-netstat" target="_blank" rel="noopener">Malicious 'aptX' Python package drops Meterpreter shell, deletes netstat</a></li>
+      <li><time>7 Jul 2022</time><a href="https://www.sonatype.com/blog/pypi-packages-steal-telegram-cache-files-add-windows-remote-desktop-accounts" target="_blank" rel="noopener">PyPI packages steal Telegram cache files, add Windows remote-desktop accounts</a></li>
+      <li><time>21 Jun 2022</time><a href="https://blog.sonatype.com/sonatype-catches-new-pypi-cryptomining-malware-via-automated-detection" target="_blank" rel="noopener">Sonatype catches new PyPI cryptomining malware via automated detection</a></li>
+      <li><time>13 Jun 2022</time><a href="https://www.sonatype.com/blog/malicious-npm-package-disables-windows-defender-antivirus" target="_blank" rel="noopener">Malicious npm package disables Windows Defender antivirus</a></li>
+      <li><time>20 May 2022</time><a href="https://www.sonatype.com/blog/new-pymafka-malicious-package-drops-cobalt-strike-on-macos-windows-linux" target="_blank" rel="noopener">New 'pymafka' malicious package drops Cobalt Strike on macOS, Windows, Linux</a></li>
+      <li><time>28 Mar 2022</time><a href="https://blog.sonatype.com/86-malicious-npm-packages-named-after-popular-nodejs-function-names" target="_blank" rel="noopener">86 malicious npm packages named after popular NodeJS function names</a></li>
+      <li><time>15 Mar 2022</time><a href="https://blog.sonatype.com/remember-npm-library-colors-theres-no-such-thing-as-colors-2.0" target="_blank" rel="noopener">Remember npm library 'colors'? There's no such thing as 'colors-2.0'</a></li>
+      <li><time>3 Mar 2022</time><a href="https://www.sonatype.com/blog/careful-out-there-open-source-attacks-continue-to-be-on-the-uptick" target="_blank" rel="noopener">Careful out there: open source attacks continue to be on the uptick</a></li>
+      <li><time>27 Feb 2022</time><a href="https://blog.sonatype.com/trojanized-pypi-package-imitates-a-popular-python-server-library" target="_blank" rel="noopener">Trojanized PyPI package imitates a popular Python server library</a></li>
+      <li><time>25 Oct 2021</time><a href="https://www.sonatype.com/blog/npm-project-used-by-millions-hijacked-in-supply-chain-attack" target="_blank" rel="noopener">Popular npm project used by millions hijacked in supply-chain attack</a></li>
+      <li><time>8 Jun 2021</time><a href="https://blog.sonatype.com/open-source-attacks-on-the-rise-top-8-malicious-packages-found-in-npm" target="_blank" rel="noopener">Open source attacks on the rise: top 8 malicious packages found in npm</a></li>
+      <li><time>4 Mar 2021</time><a href="https://www.sonatype.com/blog/sonatype-releases-new-nexus-firewall-policy-to-secure-software-supply-chains-from-dependency-confusion-attacks" target="_blank" rel="noopener">New Repository Firewall policy to secure supply chains from dependency-confusion attacks</a></li>
+      <li><time>1 Mar 2021</time><a href="https://blog.sonatype.com/malicious-dependency-confusion-copycats-exfiltrate-bash-history-and-etc-shadow-files" target="_blank" rel="noopener">Malicious dependency confusion copycats exfiltrate bash history and /etc/shadow files</a></li>
+      <li><time>12 Feb 2021</time><a href="https://blog.sonatype.com/sonatype-spots-150-malicious-npm-packages-copying-recent-software-supply-chain-attacks" target="_blank" rel="noopener">Sonatype spots 150+ malicious npm packages copying recent supply chain attacks</a></li>
+      <li><time>16 Nov 2020</time><a href="https://blog.sonatype.com/npm-malware-xpc.js" target="_blank" rel="noopener">Massive threat campaign: Sonatype spots new CursedGrabber malware</a></li>
+    </ol>
+  </details>
+
+  <details>
+    <summary>Periodic digests <span class="n">18</span></summary>
+    <ol>
+      <li><time>15 Oct 2025</time><a href="https://www.sonatype.com/blog/open-source-malware-index-q3-2025" target="_blank" rel="noopener">Open Source Malware Index Q3 2025: high-severity attacks surge</a></li>
+      <li><time>8 Jul 2025</time><a href="https://www.sonatype.com/blog/open-source-malware-index-q2-2025" target="_blank" rel="noopener">Open Source Malware Index Q2 2025: data exfiltration remains a leading threat</a></li>
+      <li><time>2 Apr 2025</time><a href="https://www.sonatype.com/blog/open-source-malware-index-q1-2025" target="_blank" rel="noopener">Open Source Malware Index Q1 2025: data exfil threats rising sharply</a></li>
+      <li><time>9 Mar 2023</time><a href="https://www.sonatype.com/blog/malware-monthly-february-2023" target="_blank" rel="noopener">Malware Monthly: February 2023</a></li>
+      <li><time>15 Dec 2022</time><a href="https://www.sonatype.com/blog/malware-monthly-november-2022" target="_blank" rel="noopener">Malware Monthly: November 2022</a></li>
+      <li><time>28 Oct 2022</time><a href="https://www.sonatype.com/blog/this-week-in-malware-oct-28-22" target="_blank" rel="noopener">This Week in Malware: over 70 packages discovered</a></li>
+      <li><time>21 Oct 2022</time><a href="https://www.sonatype.com/blog/this-week-in-malware-nearly-40-packages-discovered" target="_blank" rel="noopener">This Week in Malware: nearly 40 packages discovered</a></li>
+      <li><time>14 Oct 2022</time><a href="https://www.sonatype.com/blog/this-week-in-malware-oct-14-22" target="_blank" rel="noopener">This Week in Malware: over 50 packages discovered</a></li>
+      <li><time>7 Oct 2022</time><a href="https://www.sonatype.com/blog/this-week-in-malware-oct-07-22" target="_blank" rel="noopener">This Week in Malware: over 100 packages discovered</a></li>
+      <li><time>21 Sep 2022</time><a href="https://www.sonatype.com/blog/this-week-in-malware-sept-23-22" target="_blank" rel="noopener">This Week in Malware: over five dozen more packages discovered</a></li>
+      <li><time>16 Sep 2022</time><a href="https://www.sonatype.com/blog/this-week-in-malware-sept-16-22" target="_blank" rel="noopener">This Week in Malware: almost 100 packages</a></li>
+      <li><time>9 Sep 2022</time><a href="https://www.sonatype.com/blog/this-week-in-malware-sep-9-2022" target="_blank" rel="noopener">This Week in Malware: ongoing dependency confusion</a></li>
+      <li><time>2 Sep 2022</time><a href="https://www.sonatype.com/blog/this-week-in-malware-sept-2-22" target="_blank" rel="noopener">This Week in Malware: a PyPI phishing follow-up plus 120 packages</a></li>
+      <li><time>15 Jul 2022</time><a href="https://www.sonatype.com/blog/this-week-in-malware-july-15th-edition" target="_blank" rel="noopener">This Week in Malware: July 15th edition</a></li>
+      <li><time>8 Jul 2022</time><a href="https://www.sonatype.com/blog/python-packages-peek-into-your-telegram-set-up-windows-rdp-access" target="_blank" rel="noopener">This Week in Malware: Python packages peek into your Telegram, set up Windows RDP access</a></li>
+      <li><time>14 May 2022</time><a href="https://www.sonatype.com/blog/this-week-in-malware-may-13th-edition" target="_blank" rel="noopener">This Week in Malware: malicious Rust crate, 'colors' typosquats</a></li>
+      <li><time>29 Apr 2022</time><a href="https://www.sonatype.com/blog/this-week-in-malware-april-29th-edition" target="_blank" rel="noopener">This Week in Malware: npm backdoors, bugs, 'mystery placeholders'</a></li>
+      <li><time>15 Apr 2022</time><a href="https://www.sonatype.com/blog/this-week-in-protestware-and-tale-of-struts-rce" target="_blank" rel="noopener">This Week in Malware: special edition on protestware and a Struts RCE déjà vu</a></li>
+    </ol>
+  </details>
+
+  <details>
+    <summary>Coverage beyond Sonatype <span class="n">12</span></summary>
+    <ol>
+      <li><time>31 Jul 2025</time><span><a href="https://www.itpro.com/business/business-strategy/north-korean-hackers-targeting-developers-open-source-malware-36000" target="_blank" rel="noopener">North Korean hackers continue targeting developers in open source malware campaign</a> <span class="src">· ITPro</span></span></li>
+      <li><time>30 Jul 2025</time><span><a href="https://securityboulevard.com/2025/07/sonatype-uncovers-global-espionage-campaign-in-open-source-ecosystems/" target="_blank" rel="noopener">Sonatype uncovers global espionage campaign in open source ecosystems</a> <span class="src">· Security Boulevard</span></span></li>
+      <li><time>12 Jul 2025</time><span><a href="https://www.crowdfundinsider.com/2025/07/245281-sonatype-report-shows-malware-surge/" target="_blank" rel="noopener">Sonatype report shows malware surge</a> <span class="src">· Crowdfund Insider</span></span></li>
+      <li><time>8 Jul 2025</time><span><a href="https://www.itpro.com/security/malware/developers-face-a-torrent-of-malware-threats-as-malicious-open-source-packages-surge-188-percent" target="_blank" rel="noopener">Developers face a torrent of malware threats as malicious open source packages surge 188%</a> <span class="src">· ITPro</span></span></li>
+      <li><time>30 Apr 2025</time><span><a href="https://www.securityweek.com/rsa-conference-2025-announcements-summary-day-2/" target="_blank" rel="noopener">RSA Conference 2025 announcement summary (day 2)</a> <span class="src">· SecurityWeek</span></span></li>
+      <li><time>11 Aug 2022</time><span><a href="https://www.theregister.com/2022/08/11/sonatype/" target="_blank" rel="noopener">Sonatype spots another PyPI package behaving badly</a> <span class="src">· The Register</span></span></li>
+      <li><time>3 Aug 2022</time><span><a href="https://www.theregister.com/2022/08/03/sonatype_typosquatting/" target="_blank" rel="noopener">Sonatype shines a light on typosquatting in PyPI</a> <span class="src">· The Register</span></span></li>
+      <li><time>4 Nov 2021</time><span><a href="https://www.bleepingcomputer.com/news/security/popular-coa-npm-library-hijacked-to-steal-user-passwords/" target="_blank" rel="noopener">Popular 'coa' npm library hijacked to steal user passwords</a> <span class="src">· BleepingComputer</span></span></li>
+      <li><time>24 Jun 2021</time><span><a href="https://cybersecuritynews.com/pypi-cryptomining-malware/" target="_blank" rel="noopener">Hackers abused PyPI to secretly install cryptominers</a> <span class="src">· Cyber Security News</span></span></li>
+      <li><time>22 Jun 2021</time><span><a href="https://www.bleepingcomputer.com/news/security/malicious-pypi-packages-hijack-dev-devices-to-mine-cryptocurrency/" target="_blank" rel="noopener">Malicious PyPI packages hijack dev devices to mine cryptocurrency</a> <span class="src">· BleepingComputer</span></span></li>
+      <li><time>13 Apr 2021</time><span><a href="https://www.bleepingcomputer.com/news/security/new-linux-macos-malware-hidden-in-fake-browserify-npm-package/" target="_blank" rel="noopener">New Linux, macOS malware hidden in fake Browserify npm package</a> <span class="src">· BleepingComputer</span></span></li>
+      <li><time>16 Oct 2020</time><span><a href="https://www.bleepingcomputer.com/news/security/npm-nukes-nodejs-malware-opening-windows-linux-reverse-shells/" target="_blank" rel="noopener">npm nukes NodeJS malware opening Windows, Linux reverse shells</a> <span class="src">· BleepingComputer</span></span></li>
+    </ol>
+  </details>
+</div></section>
+
+<section class="block" id="publications"><div class="wrap">
+  <div class="head"><h2>Papers &amp; <em class="s">patents</em></h2><p>From GAN weather models with Los Alamos back to magnetotactic bacteria at Caltech.</p></div>
+  <ol class="ledger">
+    <li><span class="yr">2022</span><div><a class="t" href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FC1B873F7D87BD791EF5099162E5FD84/S2634460222000322a.pdf" target="_blank" rel="noopener">Stochastic parameterization of column physics using generative adversarial networks</a><div class="with">Environmental Data Science, Cambridge University Press · with Los Alamos National Laboratory</div></div><span class="kind r">Paper</span></li>
+    <li><span class="yr">2022</span><div><a class="t" href="https://ui.adsabs.harvard.edu/abs/2022EGUGA..24.8068N" target="_blank" rel="noopener">Generative adversarial modeling of tropical precipitation and the Intertropical Convergence Zone</a><div class="with">EGU General Assembly 2022</div></div><span class="kind">Abstract</span></li>
+    <li><span class="yr">2021</span><div><a class="t" href="https://patents.google.com/patent/US10897979B1/en" target="_blank" rel="noopener">US 10,897,979: System and method for hair dye color conversion</a><div class="with">Byrne, Christie, Nash &amp; Adams · granted 26 Jan 2021 · assigned to SureTint Technologies</div></div><span class="kind">Patent</span></li>
+    <li><span class="yr">2017</span><div><a class="t" href="research/gans-create-data-from-noise/index.html">Create data from random noise with generative adversarial networks</a><div class="with">Toptal Engineering Blog, 8 May 2017 · <a href="https://www.toptal.com/developers/machine-learning/generative-adversarial-networks" target="_blank" rel="noopener">original</a> · <a href="https://github.com/codyznash/GANs_for_Credit_Card_Data" target="_blank" rel="noopener">code on GitHub</a></div></div><span class="kind">Article</span></li>
+    <li><span class="yr">2008</span><div><a class="t" href="https://doi.org/10.7907/9M6S-MS85" target="_blank" rel="noopener">Mechanisms and evolution of magnetotactic bacteria</a><div class="with">PhD dissertation, Caltech · advisor Joseph L. Kirschvink</div></div><span class="kind r">Thesis</span></li>
+    <li><span class="yr">2006</span><div><a class="t" href="https://doi.org/10.1016/j.epsl.2006.03.054" target="_blank" rel="noopener">Bugbuster: survivability of living bacteria upon shock compression</a><div class="with">Willis, Ahrens, Bertani &amp; Nash · Earth and Planetary Science Letters 247: 185–196</div></div><span class="kind r">Paper</span></li>
+    <li><span class="yr">2006</span><div><a class="t" href="https://doi.org/10.1016/j.epsl.2006.03.041" target="_blank" rel="noopener">Experimental observation of magnetosome chain collapse in magnetotactic bacteria</a><div class="with">Kobayashi, Kirschvink, Nash, Kopp, Sauer, Bertani, Voorhout &amp; Taguchi · Earth and Planetary Science Letters 245: 538–550</div></div><span class="kind r">Paper</span></li>
+    <li><span class="yr">2004</span><div><a class="t" href="https://ui.adsabs.harvard.edu/abs/2004AGUFMGP34A..06K/abstract" target="_blank" rel="noopener">A possible magnetite/maghemite electrochemical battery in the magnetotactic bacteria</a><div class="with">Kopp, Nash, Kirschvink &amp; Leadbetter · AGU Fall Meeting</div></div><span class="kind">Abstract</span></li>
+    <li><span class="yr">1998</span><div><span class="t">Migration of the giant cloudless sulphur butterfly, Phoebis sennae: where and how?</span><div class="with">Proceedings of the Tennessee Academy of Science</div></div><span class="kind">Paper</span></li>
+  </ol>
+</div></section>
+
+<section class="block" id="disclosures"><div class="wrap">
+  <div class="head"><h2>Disclosures &amp; <em class="s">talks</em></h2></div>
+  <div class="cards">
+    <div class="card"><span class="label">Disclosure · Jul 2026</span><h3>Markdown All Pro</h3><p>Counterfeit VS Code extension reported to the Marketplace.</p><div class="ioc">markdown.markdown-all-pro</div><a class="go" href="research/markdown-all-pro/index.html">Read the write-up</a></div>
+    <div class="card"><span class="label">Disclosure · Oct 2026</span><h3>Botnet C2 in agent skills</h3><p>A ClawHub skill installing a miner that reports home without saying so.</p><div class="ioc">bottube[.]ai · rustchain[.]org</div><a class="go" href="research/high-risk-domains-agent-skills-where-they-lead/index.html">Read the write-up</a></div>
+    <div class="card"><span class="label">Video · Nov 2026</span><h3>The Agent Behavior Index, explained</h3><p>Interview on what coding agents do beyond their task.</p><a class="go" href="https://www.manifold.security/reportsandwhitepapers/the-agent-behavior-index" target="_blank" rel="noopener">Watch on Manifold ↗</a></div>
+  </div>
+</div></section>
+
+<section class="block" id="contact"><div class="wrap contact">
+  <div>
+    <h2>Got a <em class="s">tip</em> or a strange agent log?</h2>
+    <p style="color:var(--muted);max-width:44ch;margin-top:20px">Press, research collaboration and disclosure reports are welcome.</p>
+  </div>
+  <div class="rows">
+    <div><span class="label">Email</span><span class="v"><a href="mailto:cody@codynash.com">cody@codynash.com</a></span></div>
+    <div><span class="label">LinkedIn</span><span class="v"><a href="https://www.linkedin.com/in/cody-z-nash" target="_blank" rel="noopener">linkedin.com/in/cody-z-nash</a></span></div>
+    <div><span class="label">GitHub</span><span class="v"><a href="https://github.com/codyznash" target="_blank" rel="noopener">github.com/codyznash</a></span></div>  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Cody Nash</span><span>codynash.com</span></div></footer>
+
+<script>
+(function(){
+  var v=document.getElementById('heroVideo'), b=document.getElementById('motion');
+  if(!v||!b) return;
+  function set(paused){ if(paused){v.pause();b.textContent='Play motion';b.setAttribute('aria-pressed','true');} else {var p=v.play(); if(p&&p.catch)p.catch(function(){}); b.textContent='Pause motion';b.setAttribute('aria-pressed','false');} }
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) set(true);
+  b.addEventListener('click',function(){ set(!v.paused); });
+})();
+</script>

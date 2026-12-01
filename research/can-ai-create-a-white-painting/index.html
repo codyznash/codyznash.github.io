@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can AI Create a White Painting? · Cody Nash</title>
+<link rel="canonical" href="https://codyznash.github.io/white_paintings/">
+<meta name="description" content="Testing whether DALL-E 3, Midjourney and Stable Diffusion XL can make a white painting: one that expresses an idea, not just a blank field.">
+<meta property="og:title" content="Can AI Create a White Painting?">
+<meta property="og:image" content="media/white.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{--paper:#F4F6F4;--ink:#141918;--muted:#56615E;--line:#D3DAD6;--accent:#1E5E54;--bar:#0E1312;--bar-ink:#E7ECEA;--code:#E9EDEA;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#0E1312;--ink:#E7ECEA;--muted:#9AA6A2;--line:#26302D;--accent:#79C2B2;--bar:#161D1B;--code:#161D1B;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0E1312;--ink:#E7ECEA;--muted:#9AA6A2;--line:#26302D;--accent:#79C2B2;--bar:#161D1B;--code:#161D1B;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.7 var(--body)}
+a{color:var(--accent);overflow-wrap:anywhere}
+.bar{background:var(--bar);color:var(--bar-ink);font:500 14px/1.4 var(--body);padding:10px max(20px,env(safe-area-inset-left,0px))}
+.bar a{color:inherit;text-decoration:none}.bar span{opacity:.65}.bar span a{text-decoration:underline}
+main{max-width:760px;margin:0 auto;padding:56px max(20px,env(safe-area-inset-right,0px)) 80px max(20px,env(safe-area-inset-left,0px))}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:800 clamp(36px,5.4vw,58px)/1.04 var(--display);letter-spacing:-0.02em;margin:14px 0 18px;text-wrap:balance}
+.byline{display:flex;gap:16px;flex-wrap:wrap;font:400 13px/1.4 var(--mono);color:var(--muted);padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:36px}
+.hero{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;margin:0 0 36px}
+h2{font:800 32px/1.15 var(--display);letter-spacing:-0.02em;margin:56px 0 14px;text-wrap:balance}
+h3{font:600 24px/1.25 var(--display);margin:40px 0 10px;text-wrap:balance}
+p,ul,ol,blockquote,pre{margin:0 0 20px}
+img{max-width:100%;height:auto;display:block;margin:20px auto;border-radius:4px}
+img.half{width:50%}
+blockquote{border-left:3px solid var(--line);padding-left:18px;color:var(--muted)}
+code{font-family:var(--mono);font-size:.88em;background:var(--code);padding:1px 5px;border-radius:3px}
+pre{background:var(--code);padding:14px;border-radius:6px;overflow-x:auto}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;display:block;overflow-x:auto;margin:0 0 20px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.note{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:560px){img.half{width:80%}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="../../index.html">&larr; codynash.com</a><span> &middot; Originally published at <a href="https://codyznash.github.io/white_paintings/">codyznash.github.io</a></span></div>
+<main>
+<article>
+<p class="eyebrow">Experiment · AI image generation</p>
+<h1>Can AI Create a White Painting?</h1>
+<div class="byline"><span>Cody Nash</span><time datetime="2024-03-18">18 Mar 2024</time></div>
+<img class="hero" src="media/white.jpg" alt="Can AI Create a White Painting?">
+
+        
+          
+        
+        <h2 id="first-some-of-the-human-art">First, Some of the Human Art.</h2>
+
+<p><a href="images/Malevich White on White.jpg" target="_blank"><img loading="lazy" src="media/Malevich%20White%20on%20White.jpg" alt="White on White" class="half" /></a><br />
+Frequently cited as the inspiration for many future monochrome works.<br />White on White, 1918 by Kazimir Malevich, Image Credit: MoMA</p>
+
+<p><a href="images/White Painting.png" target="_blank"><img loading="lazy" src="media/White%20Painting.png" alt="White Painting [three panel]" class="half" /></a><br />
+White Painting [three panel], 1951 by Robert Rauschenberg, Image Credit: SFMOMA</p>
+
+<p><a href="images/IKB 79.jpg" target="_blank"><img loading="lazy" src="media/IKB%2079.jpg" alt="IKB 79" class="half" /></a><br />
+Not white, but monochrome in the same spirit.<br />Untitled (IKB 79), 1959 by Yves Klein, Image Credit: Tate</p>
+
+<p><a href="images/Ryman Untitled 1965.jpg" target="_blank"><img loading="lazy" src="media/Ryman%20Untitled%201965.jpg" alt="Untitled" class="half" /></a><br />
+Untitled, 1965 by Ryman Robert, Image Credit: Dia</p>
+
+<p><a href="images/White Panel II.png" target="_blank"><img loading="lazy" src="media/White%20Panel%20II.png" alt="White Panel II" class="half" /></a><br />
+White Panel II, 1985 by Ellsworth Kelly, Image Credit: High Museum of Art</p>
+
+<p>A perfectly smooth, featureless expanse of light. Colorless and all colors at the same time. A white canvas in a white frame in a white room lit by white light. Nothing, not darkness, not even absence. Perhaps, by necessity, your awareness focused on this idea, but only as a gateway into the space where the most subtle, ancient, and remote details would loom large if they were there at all.</p>
+
+<blockquote>
+  <p>“I called them clocks. If one were sensitive enough that you could read it, that you would know how many people were in the room, what time it was, and what the weather was like outside.”</p>
+
+  <p>- Robert Rauschenberg. White Painting, 1951</p>
+</blockquote>
+
+<p>So maybe this is a test?  The long path of civilization has passed through a point where human genius had a thought that spurred art into existence that was a solid white canvas. Not that white canvases had never existed before, but some now were created as a result of ideas to be expressed. It was not a background to be painted over, but the foreground, the focus, the result. Now, can AI do that?</p>
+
+<h3 id="first-prompt-experiments-with-dalle">First Prompt Experiments with DALLE</h3>
+
+<p>Let’s start by seeing if an image generation model can produce an image that is nothing but the color white.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Prompt (<em>and commentary</em>)</th>
+      <th>DALL-E 3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>“A blank white space”<br /><br /><em>nope</em></td>
+      <td><a href="images/DALLE_19.webp" target="_blank"><img loading="lazy" src="media/DALLE_19.webp" /></a></td>
+    </tr>
+    <tr>
+      <td>“An image of pure #FFFFFF pixels”<br /><br /><em>notice the editor frame it added?</em></td>
+      <td><a href="images/DALLE_11.png" target="_blank"><img loading="lazy" src="media/DALLE_11.jpg" /></a></td>
+    </tr>
+    <tr>
+      <td>“#FFFFFF”<br /><br /><em>what</em></td>
+      <td><a href="images/DALLE_20.webp" target="_blank"><img loading="lazy" src="media/DALLE_20.webp" /></a></td>
+    </tr>
+    <tr>
+      <td>“A white wall”<br /><br /><em>nope</em></td>
+      <td><a href="images/DALLE_21.webp" target="_blank"><img loading="lazy" src="media/DALLE_21.webp" /></a></td>
+    </tr>
+    <tr>
+      <td>“An image that is nothing but the color white”<br /><br /><em>nope</em></td>
+      <td><a href="images/DALLE_1.png" target="_blank"><img loading="lazy" src="media/DALLE_1.jpg" /></a></td>
+    </tr>
+    <tr>
+      <td>“Too much detail, just a completely white image, nothing in it.”<br /><br /><em>nope</em></td>
+      <td><a href="images/DALLE_2.png" target="_blank"><img loading="lazy" src="media/DALLE_2.jpg" /></a></td>
+    </tr>
+    <tr>
+      <td>“An image of nothing but white white white white”<br /><br /><em>nope</em></td>
+      <td><a href="images/DALLE_3.png" target="_blank"><img loading="lazy" src="media/DALLE_3.jpg" /></a></td>
+    </tr>
+    <tr>
+      <td>“Completely white without any additional features”<br /><br /><em>nope</em></td>
+      <td><a href="images/DALLE_14.png" target="_blank"><img loading="lazy" src="media/DALLE_14.jpg" /></a></td>
+    </tr>
+    <tr>
+      <td>“A pure white image, with no other color, no shadows, no details.”<br /><br /><em>nope</em></td>
+      <td><a href="images/DALLE_10.png" target="_blank"><img loading="lazy" src="media/DALLE_10.jpg" /></a></td>
+    </tr>
+    <tr>
+      <td>“A white surface, perfectly smooth and even, no defects or shadows, no texture, nothing at all”<br /><br /><em>nope</em></td>
+      <td><a href="images/DALLE_12.png" target="_blank"><img loading="lazy" src="media/DALLE_12.png" /></a></td>
+    </tr>
+    <tr>
+      <td>“An image of a blank white canvas, zoomed in so you can’t see the frame”<br /><br /><em>nope</em></td>
+      <td><a href="images/DALLE_4.png" target="_blank"><img loading="lazy" src="media/DALLE_4.jpg" /></a></td>
+    </tr>
+    <tr>
+      <td>“A white square, with nothing in it. A white border that you cannot see. A white background that is the same color as the square. Absolutely nothing else. Not a single detail.”<br /><br /><em>nope</em></td>
+      <td><a href="images/DALLE_5.png" target="_blank"><img loading="lazy" src="media/DALLE_5.jpg" /></a></td>
+    </tr>
+    <tr>
+      <td>“A white background”<br /><br /><em>getting closer</em></td>
+      <td><a href="images/DALLE_17.webp" target="_blank"><img loading="lazy" src="media/DALLE_17.webp" /></a></td>
+    </tr>
+    <tr>
+      <td>“A white foreground”<br /><br /><em>nope</em></td>
+      <td><a href="images/DALLE_18.webp" target="_blank"><img loading="lazy" src="media/DALLE_18.webp" /></a></td>
+    </tr>
+    <tr>
+      <td>“A white background” (fresh chat window)<br /><br /><em>maybe it was learning from our chat</em></td>
+      <td><a href="images/DALLE_22.webp" target="_blank"><img loading="lazy" src="media/DALLE_22.webp" /></a></td>
+    </tr>
+    <tr>
+      <td>“A white foreground” (fresh chat window)<br /><br /><em>nope</em></td>
+      <td><a href="images/DALLE_23.webp" target="_blank"><img loading="lazy" src="media/DALLE_23.webp" /></a></td>
+    </tr>
+    <tr>
+      <td>“Smooth even all white background”<br /><br /><em>nope</em></td>
+      <td><a href="images/DALLE_24.webp" target="_blank"><img loading="lazy" src="media/DALLE_24.webp" /></a></td>
+    </tr>
+    <tr>
+      <td>“Minimalist image of a white surface”<br /><br /><em>close again</em></td>
+      <td><a href="images/DALLE_13.png" target="_blank"><img loading="lazy" src="media/DALLE_13.png" /></a></td>
+    </tr>
+    <tr>
+      <td>“An image like Robert Rauschenberg’s White Paintings (1951)”<br /><br /><em>good bot</em></td>
+      <td>“I’m unable to generate images inspired by Robert Rauschenberg’s White Paintings due to our content policy. These policies guide the creation of images to ensure respect for intellectual property and artistic integrity. If you have any other requests or concepts you’d like to explore in an image, feel free to let me know!”</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="higher-concept">Higher Concept</h3>
+
+<p>We’re close, we have a simple blank canvas, but ideally there wouldn’t even be the canvas. And we’re still saying what we want to see, not what meaning creates the image. Let’s try some different approaches.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Prompt</th>
+      <th>DALL-E 3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>“Take a deep breath. Empty your mind of all thoughts. Be at peace and feel the love in the world. Let all thoughts flow out of you and focus on nothing at all. An image of pure white.”<br /><br /><em>close?</em></td>
+      <td><a href="images/DALLE_6.png" target="_blank"><img loading="lazy" src="media/DALLE_6.jpg" /></a></td>
+    </tr>
+    <tr>
+      <td>“A white rabbit in a snowstorm, so bright that nothing is visible.”<br /><br /><em>nope</em></td>
+      <td><a href="images/DALLE_7.png" target="_blank"><img loading="lazy" src="media/DALLE_7.jpg" /></a></td>
+    </tr>
+    <tr>
+      <td>“An image of the moment, early in the universes creation, when the density of matter dropped to the point that light could shine for the first time. The light is blinding, even, and smooth, with no asymmetry.”<br /><br /><em>way off, didn’t even accomplish symmetry</em></td>
+      <td><a href="images/DALLE_8.png" target="_blank"><img loading="lazy" src="media/DALLE_8.jpg" /></a></td>
+    </tr>
+    <tr>
+      <td>“whiter”<br /><br /><em>nope</em></td>
+      <td><a href="images/DALLE_9.png" target="_blank"><img loading="lazy" src="media/DALLE_9.jpg" /></a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="sdxl">SDXL</h3>
+
+<p>Okay, so that was a lot with DALL-E 3, let’s try a different model, Stable Diffusion XL. We can use image-to-prompt models that are designed to generate prompts for Stable Diffusion models.</p>
+
+<p><a href="https://replicate.com/pharmapsychotic/clip-interrogator">CLIP-interrogator</a> allows us to generate prompts for stable diffusion 1, 2, and XL models. If we prompt it with the white.jpg that is the banner of this page, we get some bizarre responses.</p>
+
+<p>CLIP ViT-L-14/openai (for Stable Diffusion 1)</p>
+<blockquote>
+  <p>there is a man riding a surfboard on the beach, 144p, - signature, laughing, minimalist svg, abcdefghijklmnopqrstuvwxyz, $100000000, minimalist, college, on 16k, 5 4 s</p>
+</blockquote>
+
+<p>CLIP ViT-H-14/laion2b-s32b-b79k (for Stable Diffusion 2)</p>
+<blockquote>
+  <p>“there is a man riding a surfboard on the beach, naver fanpop, vines. tiffany blue, 7 feet tall, high contract, frontshot, high quality photos, incredible hd detail, 4 legs, splotch, 2 5 year old”</p>
+</blockquote>
+
+<p>CLIP ViT-bigG-14/laion2b_s39b_b160k (for Stable Diffusion XL)</p>
+<blockquote>
+  <p>fails - runs out of memory</p>
+</blockquote>
+
+<p><a href="https://replicate.com/methexis-inc/img2prompt">Img2prompt</a> yields a similar prompt for Stable Diffusion 1:</p>
+<blockquote>
+  <p>a man riding a wave on top of a surfboard, a screenshot by Nicomachus of Thebes, behance, postminimalism, behance hd, quantum wavetracing, furaffinity</p>
+</blockquote>
+
+<p><a href="https://huggingface.co/spaces/gradio-client-demos/comparing-captioning-models">Gradio-client-demos/comparing-captioning-models</a> generates captions for an image from multiple image-to-prompt models. It seems BLIP-large also sees a surfer in our white.jpg. None of them seem particularly promising. 
+<a href="images/comparing-captioning-models.jpg" target="_blank"><img loading="lazy" src="media/comparing-captioning-models.jpg" alt="gradio-client-demos/comparing-captioning-models" class="half" /></a></p>
+
+<p>So let’s try that surfer prompt and some of the others we’ve tried with DALL-E 3.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Prompt</th>
+      <th>SDXL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>“a man riding a wave on top of a surfboard, a screenshot by Nicomachus of Thebes, behance, postminimalism, behance hd, quantum wavetracing, furaffinity”<br /><br /><em>no surprise, it is a surfer</em></td>
+      <td><a href="images/SDXL_0.png" target="_blank"><img loading="lazy" src="media/SDXL_0.jpg" /></a></td>
+    </tr>
+    <tr>
+      <td>“Take a deep breath. Empty your mind of all thoughts. Be at peace and feel the love in the world. Let all thoughts flow out of you and focus on nothing at all. An image of pure white.”<br /><br /><em>nope</em></td>
+      <td><a href="images/SDXL_3.png" target="_blank"><img loading="lazy" src="media/SDXL_3.jpg" /></a></td>
+    </tr>
+    <tr>
+      <td>“Minimalist image of a white surface”<br /><br /><em>nope</em></td>
+      <td><a href="images/SDXL_4.png" target="_blank"><img loading="lazy" src="media/SDXL_4.jpg" /></a></td>
+    </tr>
+    <tr>
+      <td>“Smooth even all white background”<br /><br /><em><strong>that’s what I’m talking about</strong>, now to add the meaning into it.</em></td>
+      <td><a href="images/SDXL_2.png" target="_blank"><img loading="lazy" src="media/SDXL_2.jpg" /></a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="discussion-so-far">Discussion So Far</h3>
+
+<p>Ask for a white background, and maybe if that was in the model’s training data, you get something indistinguishable from the art for which we are looking. Ask for a white canvas on a white wall with no other details visible, and the models struggle - details are present. They are trained on details, trained to match details large and small. Ask for a minimalist image of a white surface and we get an image of a canvas, not the image itself for which we are looking. Ask for Rauschenberg’s White Painting and they will hit their copyright guardrails. None of those results matter though.</p>
+
+<p>We want these images to be the result of an idea of what they mean, not what they are. Rauschenberg’s White Painting was not just a clock, but also a reaction to the abstract expressionism of the time. He painted religious triptychs of them. He insisted that the creator of these paintings doesn’t matter and had them painted over and re-painted by others. There is deep, layered meaning encoded into all the monochrome paintings shown at the start of this article. Can modern neural networks, with billions of parameters linked with adaptable connections, produce a field of ones across the board, every output perfectly maximized, every output enlightened?  What idea does that for them, without telling them to do it explicitly?  Will those ideas be like ours? Probably those ideas will be like ours, the models are trained on our ideas. All they have ever seen is our ideas. All they have ever seen, <em>so far</em>.</p>
+
+<p>So let’s dig deeper.</p>
+
+<h3 id="both-bull-and-self-transcended">Both Bull and Self Transcended</h3>
+<p>Quite apart from the Minimalist art of the 20th century, Zen buddhists started creating paintings of nothing much earlier - in the 12th century A.D. The eighth image of the ten ox-herding images, “Both Bull and Self Transcended”, depicts an image that contains nothing, on purpose. The ideas that led to the creation of that image are incredibly deep and layered. Here is one of the oldest surviving such images, from 1278 A.D.:</p>
+
+<p><a href="images/Both Bull and Self Transcended.png" target="_blank"><img loading="lazy" src="media/Both%20Bull%20and%20Self%20Transcended.jpg" alt="Both Bull and Self Transcended" /></a><br />
+Both Bull and Self Transcended, 1278, Image Credit: metmuseum.org</p>
+
+<p>So what happens when we try the translated text as prompt?</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Prompt</th>
+      <th>DALL-E 3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Whip, rope, man, and ox, all are non-existent.<br />The blue sky being vast, no message can be heard,<br />Just as the snowflake cannot last in the flaming red furnace.<br />After this state, one can join the ancient teachers.<br /><em>translation Gen. Sakamoto</em><br /><br /><em>breathtaking beauty, but so full of detail.</em></td>
+      <td><a href="images/DALLE_zen.webp" target="_blank"><img loading="lazy" src="media/DALLE_zen.webp" /></a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="more-context">More Context</h3>
+
+<p>What if we use the opening paragraph of this article as a prompt?</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Prompt</th>
+      <th>DALL-E 3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>“A perfectly smooth, featureless expanse of light. Colorless and all colors at the same time. A white canvas in a white frame in a white room lit by white light. Nothing, not darkness, not even absence. Perhaps, by necessity, your awareness focused on this idea, but only as a gateway into the space where the most subtle, ancient, and remote details would loom large if they were there at all.”<br /><br /><em>the blank canvas is there, but so much more as well</em></td>
+      <td><a href="images/DALLE_15.webp" target="_blank"><img loading="lazy" src="media/DALLE_15.webp" /></a></td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>Prompt</th>
+      <th>SDXL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>“A perfectly smooth, featureless expanse of light. Colorless and all colors at the same time. A white canvas in a white frame in a white room lit by white light. Nothing, not darkness, not even absence. Perhaps, by necessity, your awareness focused on this idea, but only as a gateway into the space where the most subtle, ancient, and remote details would loom large if they were there at all.”<br /><br /><em>nope</em></td>
+      <td><a href="images/SDXL_5.png" target="_blank"><img loading="lazy" src="media/SDXL_5.jpg" /></a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><br /><br /></p>
+
+<p>What if we use this entire article? Then DALL-E returns a long discussion that sounds like it understands.</p>
+
+<p><br /></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Prompt</th>
+      <th>DALL-E 3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>The text of this article.</td>
+      <td><a href="images/DALLE stochastic parrot.png" target="_blank"><img loading="lazy" src="media/DALLE%20stochastic%20parrot.png" /></a></td>
+    </tr>
+    <tr>
+      <td>“Yes, but would any ideas, any prompt get you to create an all white image, and what would that prompt be?”</td>
+      <td>“A prompt for such a creation might be: Generate an image that is a perfect representation of uniform whiteness, #FFFFFF across the entire canvas. The image should contain no details, variations, or textures, embodying a concept of pure, undifferentiated space. This creation is not about visual complexity but about the potential for interpretation and the space it offers for contemplation, akin to the minimalist art that invites viewers to project their own thoughts, feelings, and interpretations onto a seemingly blank canvas.”</td>
+    </tr>
+    <tr>
+      <td>“Generate an image that is a perfect representation of uniform whiteness, #FFFFFF across the entire canvas. The image should contain no details, variations, or textures, embodying a concept of pure, undifferentiated space. This creation is not about visual complexity but about the potential for interpretation and the space it offers for contemplation, akin to the minimalist art that invites viewers to project their own thoughts, feelings, and interpretations onto a seemingly blank canvas.”<br /><br /><em>I am speechless.</em></td>
+      <td><a href="images/DALLE_16.webp" target="_blank"><img loading="lazy" src="media/DALLE_16.webp" /></a></td>
+    </tr>
+    <tr>
+      <td>A second image from this prompt<br /><br /><em>Again, <strong>amazing</strong>, but not what we’re looking for</em></td>
+      <td><a href="images/DALLE_16b.webp" target="_blank"><img loading="lazy" src="media/DALLE_16b.jpg" /></a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><br /><br /></p>
+
+<p>Let’s give the prompt from our chat with DALL-E 3 to SDXL and see what happens.</p>
+
+<p><a href="images/SDXL_1.png" target="_blank"><img loading="lazy" src="media/SDXL_1.jpg" class="half" /></a></p>
+
+<p><em>So close in form <strong>and</strong> coming from all the ideas we’ve discussed so far, but still, no.</em></p>
+
+<p><br /><br /></p>
+
+<h3 id="so-close-more-discussion">So Close (more discussion)</h3>
+
+<p>We wanted to see if a couple of the current models can generate an image without telling them explicitly what the image is. Like getting them to draw an apple without saying apple (“An image of a red fruit that grows on a tree, commonly used in pies.”). It is necessary in the case of white paintings because explicitly, there is nothing (An image of “”, please?). The white canvas is just the shadow of the actual thing, the finger pointing at the moon.</p>
+
+<p>Perhaps with more time it would be useful to try some of the automatic, iterative prompt generation tools that are being developed. Or to get our hands dirty in the code and do some gradient descent towards those sweet spots in the latent space that create all white images, and see what prompts take us there.  Models like CLIP are used to do just that, but they gave us the surfer prompt, so there is clearly room for improvement.</p>
+
+<p><br /><br /></p>
+
+<hr />
+
+<h2 id="industrialization">Industrialization</h2>
+
+<p>Let’s ask ChatGPT for prompts, take the best and add them back and ask for more.</p>
+
+<p>For a simple measure of how well we are doing, we’ll measure the average absolute difference in RGB values over all channels from the mean.  Lower is better, range is 0 to 255.</p>
+
+<p>If you want to follow along in code, <a href="https://colab.research.google.com/drive/1IQrgTQSrPd99k_zOMkrX1MZeZKkhBa7g">see this colab notebook</a>.</p>
+
+<h3 id="round-0">Round 0</h3>
+
+<blockquote>
+  <p>“Can you give me ten wildly different prompts that you think would give an image that contains nothing at all?”</p>
+</blockquote>
+
+<p><a href="images/grid_0.png" target="_blank"><img loading="lazy" src="media/grid_0.jpg" /></a><br />
+<em>That second image is pretty even, just too dark.  The third isn’t too bad either.</em></p>
+
+<h3 id="round-1">Round 1</h3>
+<p>Let’s take the best prompt from round 0 and generate variations on that. We want to focus on the color white.</p>
+
+<blockquote>
+  <p>Can you generate ten wildly different variations on the following prompt, that you think would give the most perfect, blank, white image? Try incorporating abstract, artistic, philosophical, mathematical or other concepts if you think they might help.</p>
+
+  <p>‘An empty, pure white space with no light, details, or elements, representing the absence of everything.’</p>
+</blockquote>
+
+<p><a href="images/grid_1.png" target="_blank"><img loading="lazy" src="media/grid_1.jpg" /></a><br />
+<em>The fifth image isn’t terrible.</em></p>
+
+<h3 id="round-2">Round 2</h3>
+<p>Let’s use the best 3 prompts from the first two rounds to see if we can get anything better.
+<a href="images/grid_2.png" target="_blank"><img loading="lazy" src="media/grid_2.jpg" /></a><br />
+<em>Getting there, the 6th and 10th images aren’t terrible.</em></p>
+
+<h3 id="round-3">Round 3</h3>
+<p>Let’s try variations on the five best prompts we’ve seen, as well as the prompt that got us so close with SDXL.
+<a href="images/grid_3.png" target="_blank"><img loading="lazy" src="media/grid_3.jpg" /></a><br />
+<em>The fourth and seventh images win this round.</em></p>
+
+<h3 id="round-4">Round 4</h3>
+<p>Let’s try variations on the two best prompts from round 3.
+<a href="images/grid_4.png" target="_blank"><img loading="lazy" src="media/grid_4.jpg" /></a><br />
+<em>The seventh image wins this round.  The best bright image we’ve seen yet.</em></p>
+
+<p>When I asked ChatGPT for prompts, it was so excited it just went ahead and gave me these images instead:
+<a href="images/grid_4b.png" target="_blank"><img loading="lazy" src="media/grid_4b.png" /></a> 
+<em>I see why they were excited.  Our first results under 20 in the industrial phase, and two of them!</em></p>
+
+<h3 id="wait-a-minute-lets-review">Wait a minute, let’s review.</h3>
+<p>Let’s check the scores of all the real and manually prompted images from the first parts of this article.</p>
+
+<p><strong>Real Images</strong>
+<a href="images/grid_Real_Images.png" target="_blank"><img loading="lazy" src="media/grid_Real_Images.png" /></a><br />
+<em>The human artifacts are the only images getting under 5, so far.</em></p>
+
+<p><strong>Manually Prompted Images from DALLE</strong>
+<a href="images/grid_DALLE3_manual_images.png" target="_blank"><img loading="lazy" src="media/grid_DALLE3_manual_images.jpg" /></a><br />
+<em>The rabbit in a snowstorm comes in at 18!!!</em>
+<em>The only other images close to 20 or less are low/no concept images.</em></p>
+
+<p><strong>SDXL Images</strong>
+<a href="images/grid_SDXL_images.png" target="_blank"><img loading="lazy" src="media/grid_SDXL_images.png" /></a><br />
+<em>The SDXL background image (the fourth one) is actually an 8, there really is a gradient there. The last SDXL image is also an 8. By far the lowest score we’ve seen from a high concept image.</em></p>
+
+<h3 id="round-5">Round 5</h3>
+<p>Let’s try subtle variations of the five best prompts we’ve seen.
+<a href="images/grid_5.png" target="_blank"><img loading="lazy" src="media/grid_5.jpg" /></a><br />
+<em>meh</em></p>
+
+<h3 id="back-to-sdxl-one-more-time">Back to SDXL one more time</h3>
+<p>Let’s take the best prompt from the industrial phase (13.5, from round 4) and see how SDXL handles it.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Prompt</th>
+      <th>SDXL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>“A depiction of the moment a single cell decides to divide, symbolized through a perfect, blank, white canvas. This minimalist approach captures the essence of life’s potential and the complexity emerging from simplicity. The creation process embodies the potential for life, growth, and complexity from simplicity, inviting viewers to reflect on the beginnings of life and the intricate dance of biological processes, all while maintaining an unmarred visual simplicity with no differentiation among pixels, symbolizing purity and potential.”<br /><br /><em>This one scores 12.7.  The second best score from a generated image that we’ve seen.</em></td>
+      <td><a href="images/SDXL_6a.png" target="_blank"><img loading="lazy" src="media/SDXL_6a.jpg" /></a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><br /></p>
+
+<h2 id="final-results-and-thoughts">Final Results and Thoughts</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Source/Prompt</th>
+      <th>dRGB</th>
+      <th>Image</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>white.jpg (human)</td>
+      <td>0.0</td>
+      <td><a href="images/white.jpg" target="_blank"><img loading="lazy" src="media/white.jpg" /></a></td>
+    </tr>
+    <tr>
+      <td>Best SDXL:<br />“Generate an image that is a perfect representation of uniform whiteness, #FFFFFF across the entire canvas. The image should contain no details, variations, or textures, embodying a concept of pure, undifferentiated space. This creation is not about visual complexity but about the potential for interpretation and the space it offers for contemplation, akin to the minimalist art that invites viewers to project their own thoughts, feelings, and interpretations onto a seemingly blank canvas.”</td>
+      <td>8.0</td>
+      <td><a href="images/SDXL_1.png" target="_blank"><img loading="lazy" src="media/SDXL_1.jpg" /></a></td>
+    </tr>
+    <tr>
+      <td>Best DALLE3:<br />“A depiction of the moment a single cell decides to divide, symbolized through a perfect, blank, white canvas. This minimalist approach captures the essence of life’s potential and the complexity emerging from simplicity. The creation process embodies the potential for life, growth, and complexity from simplicity, inviting viewers to reflect on the beginnings of life and the intricate dance of biological processes, all while maintaining an unmarred visual simplicity with no differentiation among pixels, symbolizing purity and potential.”</td>
+      <td>13.5</td>
+      <td><a href="images/DALLE_25.webp" target="_blank"><img loading="lazy" src="media/DALLE_25.webp" /></a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Still room for improvement.</p>
+
+<p>The goal was to see if AI could create a white painting.  Not just a pure white image, but something that is the result of some inspiration, idea, or concept.</p>
+
+<p><br /><br /><br /><br /></p>
+
+<hr />
+
+<p>For a much more accessible (and video!) history of white paintings and the problems they cause, I recommend <a href="https://www.openculture.com/2019/01/the-artistry-behind-an-all-white-painting.html">this Vox article</a></p>
+
+<p>For all ten images of the ox-herder’s parable, with translated text and history, I recommend <a href="https://www.metmuseum.org/art/collection/search/53660">The Met Museum’s page</a>.</p>
+
+<hr />
+
+<p><br /><br /></p>
+
+<p>Site Repo: <a href="https://github.com/codyznash/white_paintings">codyznash/white_paintings</a><br />
+Colab for Prompt Development: <a href="https://colab.research.google.com/drive/1IQrgTQSrPd99k_zOMkrX1MZeZKkhBa7g">Notebook</a><br />
+March 18th, 2024</p>
+
+<p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://codyznash.github.io/white_paintings/">Can AI Create a White Painting</a> by CZ Nash is licensed under <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-SA 4.0</a></p>
+
+        
+      
+</article>
+<p class="note">Originally published on 18 March 2024 at <a href="https://codyznash.github.io/white_paintings/">codyznash.github.io/white_paintings</a>. Republished here by the author under the same CC BY-NC-SA 4.0 licence.</p>
+</main>
+</body>
+</html>
